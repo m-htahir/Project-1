@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111313">
+  <meta name="description" content="A motorsport-inspired hello from the starting grid.">
+  <title>Hello World — Full Throttle</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #111313;
+      --panel: #191c1c;
+      --paper: #f1f0e9;
+      --muted: #a1a5a0;
+      --signal: #d7ff32;
+      --line: rgba(241, 240, 233, .15);
+      --display: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      --body: "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topline {
+      height: 7px;
+      background: repeating-linear-gradient(135deg, var(--signal) 0 12px, var(--ink) 12px 24px);
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    header {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: 20px/1 var(--display);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      aspect-ratio: 1;
+      place-items: center;
+      background: var(--signal);
+      color: var(--ink);
+      font: 22px/1 var(--display);
+      transform: skew(-9deg);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    nav a:hover, nav a:focus-visible { color: var(--signal); }
+
+    .hero {
+      position: relative;
+      min-height: 610px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 82% 46%, rgba(215, 255, 50, .09), transparent 34%),
+        linear-gradient(90deg, var(--ink) 10%, rgba(17, 19, 19, .9) 42%, rgba(17, 19, 19, .2)),
+        repeating-linear-gradient(0deg, transparent 0 59px, rgba(255,255,255,.025) 60px);
+      content: "";
+    }
+
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      right: -130px;
+      bottom: 76px;
+      width: 57%;
+      height: 180px;
+      border: 1px solid rgba(215, 255, 50, .2);
+      border-right: 0;
+      border-left: 0;
+      background: repeating-linear-gradient(166deg, transparent 0 18px, rgba(215, 255, 50, .11) 19px 21px, transparent 22px 40px);
+      content: "";
+      transform: skewY(-12deg);
+    }
+
+    .hero-content { max-width: 740px; padding-block: 84px; }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 24px;
+      color: var(--signal);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 30px;
+      height: 2px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1 {
+      margin: 0;
+      font: clamp(76px, 13vw, 156px)/.79 var(--display);
+      letter-spacing: -.025em;
+      text-transform: uppercase;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--signal);
+    }
+
+    .hero-copy {
+      max-width: 430px;
+      margin: 32px 0 30px;
+      color: #c1c4be;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .cta {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      gap: 22px;
+      padding: 0 20px;
+      background: var(--signal);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      transition: background .2s, transform .2s;
+    }
+
+    .cta:hover { background: #e3ff7b; transform: translateY(-2px); }
+    .cta span { font-size: 20px; line-height: 0; }
+
+    .grid-note {
+      position: absolute;
+      right: 0;
+      bottom: 32px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      padding-block: 76px;
+    }
+
+    .section-label {
+      margin: 0 0 18px;
+      color: var(--signal);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      font: clamp(36px, 5vw, 56px)/.95 var(--display);
+      letter-spacing: .01em;
+      text-transform: uppercase;
+    }
+
+    .intro-copy {
+      align-self: end;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-block: 1px solid var(--line);
+    }
+
+    .spec {
+      padding: 24px 28px 26px 0;
+    }
+
+    .spec + .spec {
+      padding-left: 28px;
+      border-left: 1px solid var(--line);
+    }
+
+    .spec strong {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--signal);
+      font: 36px/.95 var(--display);
+    }
+
+    .spec span {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 24px 30px;
+      color: #777d77;
+      font-size: 10px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .checkers {
+      width: 44px;
+      height: 22px;
+      background:
+        linear-gradient(45deg, var(--paper) 25%, transparent 25% 75%, var(--paper) 75%),
+        linear-gradient(45deg, var(--paper) 25%, transparent 25% 75%, var(--paper) 75%);
+      background-position: 0 0, 11px 11px;
+      background-size: 22px 22px;
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 36px, 1120px); }
+      header { height: 70px; }
+      nav { gap: 14px; font-size: 10px; }
+      nav a:first-child { display: none; }
+      .brand { font-size: 17px; }
+      .hero { min-height: 590px; }
+      .hero::after { right: -100px; bottom: 54px; width: 85%; }
+      .hero-content { padding-block: 74px 110px; }
+      .hero-copy { max-width: 340px; font-size: 15px; }
+      .intro { grid-template-columns: 1fr; gap: 24px; padding-block: 56px; }
+      .spec { padding-right: 12px; }
+      .spec + .spec { padding-left: 14px; }
+      .spec strong { font-size: 30px; }
+      .spec span { font-size: 9px; letter-spacing: .08em; }
+      footer { font-size: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline" aria-hidden="true"></div>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#" aria-label="Full Throttle home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>Full Throttle</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#about">The spirit</a>
+        <a href="#specs">Race stats</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow">Lights out. Here we go.</p>
+          <h1 id="hero-title">Hello<span>World.</span></h1>
+          <p class="hero-copy">A fresh start, a clear track, and a little more throttle. Welcome to the grid.</p>
+          <a class="cta" href="#about">Take your place <span aria-hidden="true">↗</span></a>
+        </div>
+        <span class="grid-note">Paddock pass · No. 001</span>
+      </section>
+
+      <section class="intro" id="about" aria-labelledby="about-title">
+        <div>
+          <p class="section-label">Built for the moment</p>
+          <h2 id="about-title">Every great run starts somewhere.</h2>
+        </div>
+        <p class="intro-copy">This is your starting line. Engineered with a racing spirit, a sharp eye, and room to go wherever the road takes you. Strap in—the next lap is yours.</p>
+      </section>
+
+      <section class="specs" id="specs" aria-label="Race stats">
+        <div class="spec"><strong>01</strong><span>Starting grid</span></div>
+        <div class="spec"><strong>∞</strong><span>Open road ahead</span></div>
+        <div class="spec"><strong>100%</strong><span>Full throttle</span></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Designed for the love of the race</span>
+      <span class="checkers" aria-hidden="true"></span>
+      <span>Start · Drive · Repeat</span>
+    </footer>
+  </div>
+</body>
+</html>
